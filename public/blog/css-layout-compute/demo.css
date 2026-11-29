@@ -1,0 +1,129 @@
+/* Live demo for the post "Your browser can do math using CSS layout".
+   Loaded only by that post (a <link> inside its Markdown). Every name has the lc- prefix
+   so nothing leaks into the site's styles. Technique: Agustin Capeletto, noscript.ing/compute. */
+
+/* ---------- Typed custom properties: the "registers" ---------- */
+@property --lc-a { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --lc-b { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --lc-c { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --lc-d { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --lc-e { syntax: '<integer>'; inherits: true; initial-value: 0; }
+@property --lc-result { syntax: '<integer>'; inherits: true; initial-value: 0; }
+/* Pixels per unit. Registered as <length> so it is computed once, against the panel width,
+   and inherited as a fixed px value. The readout divides by it inside its own container. */
+@property --lc-u { syntax: '<length>'; inherits: true; initial-value: 4px; }
+
+.lc {
+  --lc-a: 42; --lc-b: 18; --lc-c: 55; --lc-d: 30; --lc-e: 12;
+  /* bereg-ds has no categorical palette. Five hues, each >= 4.5:1 with --accent-ink text. */
+  --lc-c1: #78c2ff; --lc-c2: #4fd18b; --lc-c3: #f2b45e; --lc-c4: #d2a8ff; --lc-c5: #ff8a9b;
+  margin: 0 0 var(--space-8);
+}
+
+/* ---------- Controls ---------- */
+.lc-controls {
+  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center;
+  background: var(--surface); border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm);
+  padding: var(--space-4); margin-bottom: var(--space-4);
+}
+.lc-sliders { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); }
+.lc-slider { display: flex; align-items: center; gap: var(--space-2); font: var(--font-size-xs) var(--mono); }
+.lc-slider i { width: 10px; height: 10px; border-radius: var(--radius-sm); background: var(--col); }
+/* 6.5rem: wide enough to drag precisely on a phone, five fit in two rows at 320px. */
+.lc-slider input { width: 6.5rem; accent-color: var(--accent); }
+.lc-toggles { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.lc-toggles label { display: flex; gap: var(--space-2); align-items: center; cursor: pointer; font-size: var(--font-size-sm); }
+.lc-toggles input { accent-color: var(--accent); width: 1rem; height: 1rem; margin: 0; }
+
+/* ---------- Panels ---------- */
+.lc-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4); }
+.lc-panel {
+  container: lc-panel / inline-size;
+  background: var(--surface); border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm);
+  padding: var(--space-4); overflow: hidden; min-width: 0;
+}
+.lc-panel-title { margin: 0; font: var(--weight-semibold) var(--font-size-2xs) var(--mono); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--highlight); }
+.lc .lc-panel-note { margin: var(--space-1) 0 var(--space-4); color: var(--muted); font-size: var(--font-size-xs); line-height: var(--leading-snug); }
+
+/* ---------- Bars (data) ---------- */
+.lc-bar {
+  height: 1.5rem; border-radius: var(--radius-sm); background: var(--col);
+  display: flex; align-items: center; padding-left: var(--space-2); white-space: nowrap;
+  font: var(--weight-semibold) var(--font-size-2xs)/1 var(--mono); color: var(--accent-ink);
+  counter-reset: lc-v var(--value);
+  width: calc(var(--value) * var(--lc-u));
+}
+.lc-bar::after { content: "\00a0" counter(lc-v); }
+.lc-a { --value: var(--lc-a); --col: var(--lc-c1); }
+.lc-b { --value: var(--lc-b); --col: var(--lc-c2); }
+.lc-c { --value: var(--lc-c); --col: var(--lc-c3); }
+.lc-d { --value: var(--lc-d); --col: var(--lc-c4); }
+.lc-e { --value: var(--lc-e); --col: var(--lc-c5); }
+
+/* ---------- Readout: the query container that "reads" layout ---------- */
+.lc-readout { container-type: inline-size; position: relative; }
+.lc-ruler { height: 0; border-top: 2px solid var(--highlight); position: relative; margin-top: var(--space-2); }
+.lc-ruler::before, .lc-ruler::after { content: ""; position: absolute; top: -7px; width: 2px; height: 12px; background: var(--highlight); }
+.lc-ruler::before { left: 0; }
+.lc-ruler::after { right: 0; }
+.lc-out { margin-top: var(--space-2); font: var(--weight-bold) var(--font-size-xl)/1.1 var(--mono); color: var(--highlight); white-space: nowrap; }
+.lc-out::after { content: var(--label) " = " counter(lc-r); }
+
+/* ---------- 1. MAX: an auto column grows to its widest item ---------- */
+/* 64 units fit the panel: the largest value is 60. */
+.lc-max { --lc-u: calc(100cqw / 64); display: inline-grid; grid-template-columns: auto; row-gap: var(--space-1); }
+.lc-max .lc-out { --lc-result: round(100cqw / var(--lc-u)); counter-reset: lc-r var(--lc-result); --label: "max"; }
+
+/* ---------- 2. SUM: a flex row that hugs its content ---------- */
+/* 5 x 60 = 300 units, plus a little room. */
+.lc-sum { --lc-u: calc(100cqw / 310); display: inline-grid; grid-template-columns: auto; }
+.lc-sum-row { display: flex; }
+.lc-sum-row .lc-bar { border-radius: 0; padding-left: 0; justify-content: center; overflow: hidden; }
+.lc-sum-row .lc-bar::after { content: counter(lc-v); }
+.lc-sum-row .lc-bar:first-child { border-start-start-radius: var(--radius-sm); border-end-start-radius: var(--radius-sm); }
+.lc-sum-row .lc-bar:last-child { border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
+.lc-calc { --lc-result: round(100cqw / var(--lc-u)); }
+.lc-sum .lc-out { counter-reset: lc-r var(--lc-result); --label: "sum"; }
+
+/* Feedback: the sum is readable only INSIDE the container, so the shares live there. */
+.lc-pct { display: flex; margin-top: var(--space-2); }
+.lc-pct span {
+  font: var(--weight-semibold) 0.6875rem/1 var(--mono); color: var(--muted);
+  width: calc(var(--value) * var(--lc-u)); text-align: center; overflow: hidden; white-space: nowrap;
+  counter-reset: lc-p round(calc(var(--value) * 100 / var(--lc-result)));
+}
+.lc-pct span::after { content: counter(lc-p) "%"; }
+
+/* ---------- 3. SORT: order = value ---------- */
+.lc-sort { --lc-u: calc(100cqw / 64); display: flex; flex-direction: column; gap: var(--space-1); }
+.lc-sort .lc-bar { order: calc(-1 * var(--value)); }
+
+/* ---------- Auto mode: animate the typed integers, no JS ---------- */
+@keyframes lc-wander {
+  0%   { --lc-a: 42; --lc-b: 18; --lc-c: 55; --lc-d: 30; --lc-e: 12; }
+  20%  { --lc-a: 15; --lc-b: 50; --lc-c: 33; --lc-d: 8;  --lc-e: 44; }
+  40%  { --lc-a: 58; --lc-b: 25; --lc-c: 10; --lc-d: 47; --lc-e: 30; }
+  60%  { --lc-a: 22; --lc-b: 38; --lc-c: 60; --lc-d: 15; --lc-e: 52; }
+  80%  { --lc-a: 35; --lc-b: 60; --lc-c: 20; --lc-d: 55; --lc-e: 8;  }
+  100% { --lc-a: 42; --lc-b: 18; --lc-c: 55; --lc-d: 30; --lc-e: 12; }
+}
+.lc:has(.lc-auto:checked) { animation: lc-wander 12s ease-in-out infinite; }
+.lc:has(.lc-auto:checked) .lc-sliders { opacity: .4; pointer-events: none; }
+/* bereg-ds turns every animation off for reduced motion, so the toggle would do nothing. Hide it. */
+@media (prefers-reduced-motion: reduce) { .lc-auto-label { display: none !important; } }
+
+/* ---------- X-ray: show the machinery ---------- */
+.lc:has(.lc-xray:checked) .lc-readout { outline: 1.5px dashed var(--highlight); outline-offset: 4px; margin-bottom: 1.75rem; }
+.lc:has(.lc-xray:checked) .lc-readout::before {
+  content: "container-type: inline-size"; position: absolute; left: 0; bottom: -1.5rem; white-space: nowrap;
+  font: var(--font-size-2xs) var(--mono); color: var(--highlight);
+}
+.lc:has(.lc-xray:checked) :is(.lc-max, .lc-sum) { outline: 1px solid var(--line-strong); outline-offset: 6px; }
+
+/* ---------- No support for length / length ---------- */
+.lc-warn {
+  display: none; margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4);
+  border: var(--border-thin) solid var(--highlight); border-radius: var(--radius-sm);
+  color: var(--text); font-size: var(--font-size-sm);
+}
+@supports not (scale: calc(10px / 1px)) { .lc-warn { display: block; } }

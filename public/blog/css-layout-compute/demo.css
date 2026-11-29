@@ -13,7 +13,12 @@
    and inherited as a fixed px value. The readout divides by it inside its own container. */
 @property --lc-u { syntax: '<length>'; inherits: true; initial-value: 4px; }
 
+/* The demo spans the whole article, like the title. The text stays in the 68ch prose column.
+   The article becomes a query container only on this post (this file loads nowhere else). */
+.article:has(.lc) { container-type: inline-size; }
+
 .lc {
+  width: 100cqw;
   --lc-a: 42; --lc-b: 18; --lc-c: 55; --lc-d: 30; --lc-e: 12;
   /* bereg-ds has no categorical palette. Five hues, each >= 4.5:1 with --accent-ink text. */
   --lc-c1: #78c2ff; --lc-c2: #4fd18b; --lc-c3: #f2b45e; --lc-c4: #d2a8ff; --lc-c5: #ff8a9b;

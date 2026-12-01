@@ -21,11 +21,12 @@ Accessibility tools report problems in the language of engineers. A designer, a 
 
 ## What I did
 
-- Wrote plain-language explanations for 94 rules: the 90 default axe-core rules, plus `target-size` and three optional AAA rules. Each issue says what is wrong, who it affects and how to fix it.
+- Wrote plain-language explanations for 97 rules: the 90 default axe-core rules, `target-size`, three optional AAA rules and three checks of my own. Each issue says what is wrong, who it affects and how to fix it.
 - Sorted issues by severity (Critical, Serious, Minor) and by role (Design, Content, Code). The role filter is remembered between sessions.
 - Added "Show on page", which outlines the element and scrolls to it, including inside open shadow DOM.
 - Added a copyable Markdown checklist grouped by role, ready to paste into an issue tracker.
 - Added a "Needs manual review" section for cases an automated check cannot decide, so they are not reported as passed.
+- Added the first checks of my own beyond axe-core, for the text cursor in text fields. A page that leaves the cursor alone gets nothing. A page that makes it invisible, gives it a color that stands out less than 3:1 from the field, or animates it itself gets an item for manual review, never an issue.
 - Made the toolbar icon and the summary count elements in three separate groups: issues, manual review and AAA recommendations. A yellow "!" shows when only manual review or AAA items are left, and the icon stays empty when nothing is found, because an automated check cannot say that a page is accessible.
 - Kept the last result of each tab, so reopening the window on the same page shows it again. It is dropped when the tab loads another page or is closed.
 - Built the same code for Firefox for desktop and tested it in a real Firefox, which found a difference in how address changes of single-page sites are reported.

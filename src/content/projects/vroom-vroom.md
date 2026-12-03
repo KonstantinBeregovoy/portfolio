@@ -6,7 +6,7 @@ year: 2026
 role: 'Tech lead and product owner'
 status: 'live'
 # The card shows the first four.
-stack: ['TypeScript', 'Phaser 4', 'Colyseus', 'PWA', 'React 19', 'Vite', 'Workbox', 'Node.js', 'Express', 'PostgreSQL', 'Vitest', 'Playwright', 'Docker', 'nginx', 'Cloudflare Tunnel', 'Cloudflare Turnstile', 'Cloudflare R2', 'Bereg DS']
+stack: ['TypeScript', 'Phaser 4', 'Colyseus 0.18', 'PWA', 'React 19', 'Vite 8', 'Workbox', 'Node.js 26', 'Express', 'PostgreSQL 16', 'Vitest', 'Playwright', 'Docker', 'nginx', 'Cloudflare Tunnel', 'Cloudflare Turnstile', 'Cloudflare R2', 'Bereg DS']
 featured: true
 order: 12
 links:

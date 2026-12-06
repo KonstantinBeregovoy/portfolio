@@ -86,6 +86,7 @@ The numbers were not like that on the first run: 96% retrieval and 83–86% fact
 - **Read the failures before tuning anything.** Two failures were correct answers: one linked a decision-tree section that answers the question as well as the unit page I expected, and one said "in proportion" where my regular expression wanted other words. I widened those two eval items and wrote that down in the report, so the score is honest about it.
 - **Guards fire on good answers too.** My first copy guard withheld any answer that shared 20 consecutive words with a source. Both models often repeated one sentence of 20 to 28 words, which is fine. Raising the threshold to 40 words and asking the model to rephrase every sentence fixed it without letting long copies through.
 - **Make the model a variable, not code.** `RAG_ANSWER_MODEL` picks Haiku or Sonnet, so comparing them was two preview deployments, not two branches.
+- **A perfect score covers only the questions you wrote.** After launch, "What is the difference between rem and em?" got five sources about `rem` and none about `em`, so the answer covered half the question. A question is one embedding, and a question about two units lands nearer one of them: the `em` section was sixth, a thousandth below the fifth. The eval had scored 100% because it never asked a comparison. Now the Worker takes 50 candidates instead of 5 and keeps the "How it works" section of every unit the question names among the five sources, if it passes the threshold. The eval has four comparison questions, which count only when both units are sources. With them Haiku scores 28/28 on retrieval and 47/49 on facts, and both misses are again my regular expressions.
 
 ## Treat input as text
 
@@ -110,8 +111,6 @@ No automated test calls a paid API. The Worker has a mock mode that answers from
 
 ## What I would do next
 
-<!-- TODO: update this point when the fix for comparison questions lands in css-unit-rulebook. -->
-- **Questions that compare two units.** "What is the difference between rem and em?" finds the `rem` sections and misses `em`, so the answer covers only half the question. The eval never asked a comparison, which is why it scored 100% anyway. The fix starts with eval items for comparisons.
 - **Other languages.** The embedding model is English-only, so a question in Russian or Hebrew retrieves badly. A multilingual model such as `bge-m3` would fix retrieval; the answer would stay in English.
 - **The book as a second source**, with links into the book instead of the site.
 

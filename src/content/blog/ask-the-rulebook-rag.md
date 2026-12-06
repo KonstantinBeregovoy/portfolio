@@ -39,7 +39,7 @@ The site is static Astro on Cloudflare. I kept it that way. A Cloudflare Worker 
 
 Anthropic has no embeddings API, so the retrieval is all Cloudflare (Workers AI and Vectorize, both inside the free allocation at this size), and only the writing step goes to Claude.
 
-The `/ask/` page works without JavaScript too. The form posts to the same endpoint, and the Worker returns the page with the answer filled in. With JavaScript, about 1.1 KB of script sends the question with `fetch` and moves focus to the answer heading, so a screen reader reads the answer once, in order, with its links.
+The `/ask/` page works without JavaScript too. The form posts to the same endpoint, and the Worker returns the page with the answer filled in. With JavaScript, about 1.7 KB of gzipped script sends the question with `fetch` and moves focus to the answer heading, so a screen reader reads the answer once, in order, with its links. The site search offers "Ask the Rulebook" as its last option, and the answers of a visit stay on the page after you follow a source and come back.
 
 ## Chunking: sections, not tokens
 
@@ -66,19 +66,20 @@ The second rule came from a real failure. The first version said "if the sources
 
 ## The eval decided the model
 
-I wrote 28 questions: 24 that the site covers, each with the section it should find and the facts the answer must contain (as regular expressions), and 4 it does not cover (JavaScript, Tailwind, `z-index`, centering with flexbox). `npm run rag:eval` runs them against a preview deployment and writes a report.
+I wrote 28 questions: 24 that the site covers, each with the section it should find and the facts the answer must contain (as regular expressions), and 4 it does not cover (JavaScript, Tailwind, `z-index`, centering with flexbox). `npm run rag:eval` runs them against a preview deployment and writes a report. Both models ran on the same commit:
 
 | | Claude Haiku 5.5 | Claude Sonnet 5.5 |
 |---|---|---|
 | Right section in the top 5 | 24/24 | 24/24 |
-| Facts found | 42/42 | 42/42 |
+| Facts found | 40/42* | 42/42 |
 | Correct refusals | 4/4 | 4/4 |
 | False refusals | 0 | 0 |
-| Average latency | 1.95 s | 2.6 s |
+| Average latency | 2.2 s | 2.9 s |
+| Cost of an answer | $0.0003 | $0.006 |
 
-<!-- TODO: the Haiku row is the rerun after the English-only change; the Sonnet row is from the commit before (it does not touch retrieval). Say so, or drop the latency comparison. -->
+\* Both misses are my regular expressions, not the answers: one said "a one-to-two ratio", the other explained the axis without the word "inline". I read every answer that failed a check.
 
-Both were equally right on this set, so the cheaper and faster one shipped: Haiku, about 20 times cheaper per answer than Sonnet. An answer costs a small fraction of a cent.
+The cost comes from real token counts of the same prompts: about 2,100 tokens in, 150 to 190 out. Both models were equally right on this set, so the faster one shipped: Haiku, about 21 times cheaper per answer than Sonnet.
 
 The numbers were not like that on the first run: 96% retrieval and 83–86% facts. What I learned from fixing them:
 
@@ -105,10 +106,12 @@ The rest is ordinary API hygiene:
 
 ## Tests that cost nothing
 
-No automated test calls a paid API. The Worker has a mock mode that answers from a fixture. Playwright runs the `/ask/` page in three browsers and the form post without JavaScript against a local Worker, including axe checks of every result page. Only the eval spends tokens, and I run it by hand. A full Haiku run costs about a cent.
+No automated test calls a paid API. The Worker has a mock mode that answers from a fixture. Playwright runs the `/ask/` page in three browsers and the form post without JavaScript against a local Worker, including axe checks of every result page. Only the eval spends tokens, and I run it by hand. A full Haiku run costs under a cent.
 
 ## What I would do next
 
+<!-- TODO: update this point when the fix for comparison questions lands in css-unit-rulebook. -->
+- **Questions that compare two units.** "What is the difference between rem and em?" finds the `rem` sections and misses `em`, so the answer covers only half the question. The eval never asked a comparison, which is why it scored 100% anyway. The fix starts with eval items for comparisons.
 - **Other languages.** The embedding model is English-only, so a question in Russian or Hebrew retrieves badly. A multilingual model such as `bge-m3` would fix retrieval; the answer would stay in English.
 - **The book as a second source**, with links into the book instead of the site.
 

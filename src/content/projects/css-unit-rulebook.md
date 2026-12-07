@@ -10,6 +10,7 @@ featured: true
 order: 25
 cover: '/img/units-rulebook.png'
 book: 'css-unit-rulebook'
+post: 'ask-the-rulebook-rag'
 links:
   - { label: 'Website', href: 'https://units.bereg.dev/' }
 ---

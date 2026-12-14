@@ -107,11 +107,11 @@ A few network problems were worth the time spent on them:
 
 - **Input queue after a lag spike.** After a network hiccup, a burst of old inputs arrived at once and the server's copy of the car lagged behind the player's presses until the end of the race. Now, if a player's queue has not been shorter than three for half a second, the extra old inputs are dropped. An item press among the dropped inputs moves to the first remaining one, so you never lose a boost.
 - **Late join crashed the server.** A player could take a seat before the start and connect the WebSocket during the countdown. They got a slot with no car, and the first snapshot crashed the tick and the whole process, with every room in it. Now that join is rejected with a clear message, an error inside one room closes only that room, and Docker restarts the process if something escapes.
-- **Tick rate.** Moving the server tick from 30 to 60 Hz and sending input every step cut the average input delay by about 16 ms, by calculation. Snapshots stayed at 30 per second, so outgoing traffic did not grow.
+- **Tick rate.** Moving the server tick from 30 to 60 Hz and sending input every step cut the average input delay by about 16 ms, by calculation. At 30 Hz an input waited about 24 ms on average, at 60 Hz about 8 ms. Snapshots stayed at 30 per second, so outgoing traffic did not grow.
 
 ![Diagram of an online race: the browser sends input every step, the RaceRoom runs the shared core 60 times a second and sends snapshots 30 times a second. Your car is predicted, other cars are shown 100 ms behind](/blog/vroom-vroom-ai-agent/09-architecture-2-online.png)
 
-![Online lobby in English: two players, Fast Tiger and Brave Lion, four empty seats for bots, a countdown to the start and preset chat phrases](/blog/vroom-vroom-ai-agent/03-online-lobby.png)
+![Online lobby in English: two players, Fast Tiger and Brave Lion, four bot slots, a countdown to the start and preset chat phrases](/blog/vroom-vroom-ai-agent/03-online-lobby.png)
 
 ### Bots
 
@@ -152,7 +152,7 @@ Some things a test cannot check: tilt on a real phone, touch on a real screen, t
 
 ![Test output: 122 shared, 8 client and 63 server tests passed, and 56 Playwright end-to-end tests passed](/blog/vroom-vroom-ai-agent/10-tests.png)
 
-![Race with the debug panel open: sliders for physics constants and a frame counter](/blog/vroom-vroom-ai-agent/06-dev-panel.png)
+![Race with the debug panel open: sliders for physics constants](/blog/vroom-vroom-ai-agent/06-dev-panel.png)
 
 ### Performance on weak phones
 

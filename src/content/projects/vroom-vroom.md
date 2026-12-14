@@ -9,6 +9,7 @@ status: 'live'
 stack: ['TypeScript', 'Phaser 4', 'Colyseus 0.18', 'PWA', 'React 19', 'Vite 8', 'Workbox', 'Node.js 26', 'Express', 'PostgreSQL 16', 'Vitest', 'Playwright', 'Docker', 'nginx', 'Cloudflare Tunnel', 'Cloudflare Turnstile', 'Cloudflare R2', 'Bereg DS']
 featured: true
 order: 12
+post: 'vroom-vroom-ai-agent'
 links:
   - { label: 'Play', href: 'https://vroom-vroom.bereg.dev' }
 ---
@@ -23,5 +24,5 @@ I built it together with my son Michael. He came up with the ideas, tested every
 - **Online play with an authoritative server.** The client sends only input. The server runs the same core at 60 Hz and sends snapshots 30 times a second. Your own car is predicted so it reacts instantly, and other cars are interpolated so they move smoothly.
 - **Phaser for the race, React for everything else.** Phaser only draws, React handles menus, lobby, chat and the HUD, and both talk to one `RaceDriver` interface.
 - **Kid-safe by design.** No email, no third-party analytics, nicknames made from two words, chat with preset phrases only, and every secret stored only as a hash.
-- **Tested like a product:** 246 automated tests (unit, server, Playwright end-to-end with a real database), a bot balance run of 100 races and a load test. 80 players on a 2 vCPU / 2 GB server took 1.1 ms per tick (p99) against a 16 ms budget.
+- **Tested like a product:** 249 automated tests (unit, server, Playwright end-to-end with a real database), a bot balance run of 100 races and a load test. 80 players on a 2 vCPU / 2 GB server took 1.1 ms per tick (p99) against a 16 ms budget.
 - **Cheap, safe hosting.** Docker Compose on a small VPS behind Cloudflare Tunnel with no open game ports. Database backups go to Cloudflare R2, bot sign-ups are stopped by Cloudflare Turnstile. Deploys back up the database first, wait for running races to finish and roll back by themselves if the health check fails.

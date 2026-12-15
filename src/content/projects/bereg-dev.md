@@ -7,7 +7,7 @@ role: 'Author'
 status: 'live'
 stack: ['Astro', 'CSS', 'Cloudflare', 'Ultra HDR', 'IBM Plex']
 featured: false
-order: 50
+order: 100
 links:
   - { label: 'Source', href: 'https://github.com/KonstantinBeregovoy/portfolio' }
   - { label: 'Run Lighthouse', href: 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fbereg.dev%2F' }

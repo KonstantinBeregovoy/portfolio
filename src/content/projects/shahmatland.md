@@ -7,7 +7,7 @@ role: 'Founder and Technical Lead'
 status: 'live'
 stack: ['React 19', 'Vite', 'WebSocket', 'Stockfish', 'Vitest']
 featured: true
-order: 20
+order: 10
 links:
   - { label: 'Platform', href: 'https://portal.shahmatland.com' }
 ---

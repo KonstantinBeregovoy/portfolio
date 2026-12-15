@@ -8,7 +8,7 @@ status: 'live'
 stack: ['TypeScript', 'React', 'Web Workers', 'OKLab']
 hdr: true
 featured: true
-order: 10
+order: 60
 post: hdr-glow
 links:
   - { label: 'Live tool', href: 'https://glow.bereg.dev' }

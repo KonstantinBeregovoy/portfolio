@@ -7,7 +7,7 @@ role: 'Author'
 status: 'live'
 stack: ['Astro', 'TypeScript', 'CSS', 'Web Components', 'Playwright', 'axe-core', 'Cloudflare Workers', 'Workers AI', 'Vectorize', 'Claude API']
 featured: true
-order: 25
+order: 20
 cover: '/img/units-rulebook.png'
 book: 'css-unit-rulebook'
 post: 'ask-the-rulebook-rag'

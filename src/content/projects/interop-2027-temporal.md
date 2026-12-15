@@ -7,7 +7,7 @@ role: 'Author'
 status: 'ongoing'
 stack: ['Temporal', 'Web standards', 'web-platform-tests']
 featured: true
-order: 40
+order: 90
 links:
   - { label: 'Proposal on GitHub', href: 'https://github.com/web-platform-tests/interop/issues/1381' }
 ---

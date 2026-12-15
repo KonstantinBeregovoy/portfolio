@@ -8,7 +8,7 @@ status: 'live'
 # The card shows the first four.
 stack: ['TypeScript', 'Phaser 4', 'Colyseus 0.18', 'PWA', 'React 19', 'Vite 8', 'Workbox', 'Node.js 26', 'Express', 'PostgreSQL 16', 'Vitest', 'Playwright', 'Docker', 'nginx', 'Cloudflare Tunnel', 'Cloudflare Turnstile', 'Cloudflare R2', 'Bereg DS']
 featured: true
-order: 12
+order: 70
 post: 'vroom-vroom-ai-agent'
 links:
   - { label: 'Play', href: 'https://vroom-vroom.bereg.dev' }

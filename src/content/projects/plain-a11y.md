@@ -7,7 +7,7 @@ role: 'Author'
 status: 'live'
 stack: ['TypeScript', 'Manifest V3', 'axe-core', 'React', 'WXT']
 featured: true
-order: 35
+order: 30
 links:
   - { label: 'Chrome Web Store', href: 'https://chromewebstore.google.com/detail/plain-a11y/cnldihaficjignkhpgodanceilllbjfb' }
   - { label: 'Firefox Add-ons', href: 'https://addons.mozilla.org/en-US/firefox/addon/plain-a11y/' }

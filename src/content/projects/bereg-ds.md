@@ -7,7 +7,7 @@ role: 'Author'
 status: 'live'
 stack: ['Figma', 'Design tokens (DTCG)', 'Style Dictionary', 'CSS', 'React', 'TypeScript', 'Storybook']
 featured: true
-order: 15
+order: 40
 links:
   - { label: 'Docs', href: 'https://ds.bereg.dev' }
   - { label: 'npm', href: 'https://www.npmjs.com/package/bereg-ds' }

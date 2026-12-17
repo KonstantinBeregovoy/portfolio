@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Filters from '../../../components/Filters.astro';
 import PostList from '../../../components/PostList.astro';
+import { KIND_LABELS } from '../../../content.config';
 import { getPosts } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -10,7 +11,7 @@ export async function getStaticPaths() {
   const kinds = [...new Set(posts.map((p) => p.data.kind))];
   const items = [
     { href: '/blog/', label: 'All' },
-    ...kinds.map((k) => ({ href: `/blog/type/${k}/`, label: k === 'article' ? 'Articles' : 'Posts' })),
+    ...kinds.map((k) => ({ href: `/blog/type/${k}/`, label: KIND_LABELS[k] })),
     ...[...tags].sort().map((tg) => ({ href: `/blog/tag/${tg}/`, label: tg })),
   ];
   return tags.map((tag) => ({ params: { tag }, props: { tag, items, posts: posts.filter((p) => p.data.tags.includes(tag as any)) } }));

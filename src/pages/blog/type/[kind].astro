@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Filters from '../../../components/Filters.astro';
 import PostList from '../../../components/PostList.astro';
+import { KIND_LABELS } from '../../../content.config';
 import { getPosts } from '../../../lib/content';
 
 export async function getStaticPaths() {
@@ -10,13 +11,13 @@ export async function getStaticPaths() {
   const kinds = [...new Set(posts.map((p) => p.data.kind))];
   const items = [
     { href: '/blog/', label: 'All' },
-    ...kinds.map((k) => ({ href: `/blog/type/${k}/`, label: k === 'article' ? 'Articles' : 'Posts' })),
+    ...kinds.map((k) => ({ href: `/blog/type/${k}/`, label: KIND_LABELS[k] })),
     ...tags.map((tg) => ({ href: `/blog/tag/${tg}/`, label: tg })),
   ];
   return kinds.map((kind) => ({ params: { kind }, props: { kind, items, posts: posts.filter((p) => p.data.kind === kind) } }));
 }
 const { kind, items, posts } = Astro.props;
-const label = kind === 'article' ? 'Articles' : 'Posts';
+const label = KIND_LABELS[kind];
 ---
 <Base pageType="CollectionPage" title={`Blog: ${label}`} description={`${label} by Konstantin Beregovoy on frontend, web standards, accessibility and AI-assisted engineering.`}>
   <section class="section">

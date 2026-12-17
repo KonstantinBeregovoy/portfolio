@@ -5,6 +5,7 @@ import { getPosts, formatDate } from '../../lib/content';
 import { en as t } from '../../i18n/en';
 import { PERSON_ID, breadcrumb, abs } from '../../lib/seo';
 import { externalAttrs } from '../../lib/external';
+import Carousel from '../../components/Carousel.astro';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -58,6 +59,7 @@ const titleInBody = (post.body ?? '').trimStart().startsWith('# ');
       {d.tags.map((tg) => <a href={`/blog/tag/${tg}/`}>#{tg}</a>)}
     </p>
     {d.cover && <img class="article-cover" src={d.cover} alt={d.coverAlt ?? d.title} width="1200" height="630" />}
+    {d.carousel && <Carousel label={d.carousel.label} slides={d.carousel.slides} slidesPerView={2} autoplay interval={10000} />}
     <div class="prose"><Content /></div>
     {d.linkedin && <p style="margin-top: 48px;"><a href={d.linkedin} {...externalAttrs(d.linkedin)}>Discuss on LinkedIn</a></p>}
   </article>

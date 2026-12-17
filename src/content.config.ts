@@ -6,19 +6,28 @@ const pattern = '**/[^_]*.md';
 
 export const BLOG_TAGS = ['frontend', 'accessibility', 'web-standards', 'ai-tooling', 'leadership'] as const;
 
+// article: my own article. post: a short post. news: a post about a release or other news.
+export const BLOG_KINDS = ['article', 'post', 'news'] as const;
+export const KIND_LABELS: Record<(typeof BLOG_KINDS)[number], string> = { article: 'Articles', post: 'Posts', news: 'News' };
+
 const blog = defineCollection({
   loader: glob({ pattern, base: './src/content/blog' }),
   schema: z.object({
     title: z.string().max(100),
     description: z.string().max(280),
     date: z.coerce.date(),
-    kind: z.enum(['article', 'post']).default('article'),
+    kind: z.enum(BLOG_KINDS).default('article'),
     tags: z.array(z.enum(BLOG_TAGS)).max(3).default([]),
     // Link to the discussion on LinkedIn, added after publishing there.
     linkedin: z.string().url().optional(),
     // Preview image path in /public, 1200x630.
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    // A LinkedIn carousel shown as a slider under the title: label, then one image per slide (in /public).
+    carousel: z.object({
+      label: z.string(),
+      slides: z.array(z.object({ src: z.string(), alt: z.string() })).min(1),
+    }).optional(),
     // true pins the entry in "Best writing" on Home (keep at most three).
     featured: z.boolean().default(false),
     // true keeps the entry off the site.

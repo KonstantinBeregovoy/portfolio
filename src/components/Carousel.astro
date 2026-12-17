@@ -1,0 +1,206 @@
+---
+// Bereg DS Carousel (bereg-ds 1.6.0) for Astro: the same markup and .carousel-* classes as the React Carousel,
+// and a small script with its behaviour (WAI-ARIA APG carousel), autoplay included.
+// Used for a LinkedIn carousel: one image per slide.
+interface Slide { src: string; alt: string }
+interface Props {
+  label: string;
+  slides: Slide[];
+  slidesPerView?: number;
+  minSlideWidth?: number; // rem, as in the DS
+  picker?: boolean;
+  autoplay?: boolean;
+  interval?: number; // ms, default 5000 as in the DS
+  width?: number;
+  height?: number;
+}
+const { label, slides, slidesPerView = 1, minSlideWidth = 15, picker = false, autoplay = false, interval = 5000, width = 810, height = 1013 } = Astro.props;
+const count = slides.length;
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const uid = `carousel-${Math.random().toString(36).slice(2, 8)}`;
+const per = Math.min(slidesPerView, count);
+const counter = per === 1 ? `${pad2(1)} / ${pad2(count)}` : `${pad2(1)}–${pad2(per)} / ${pad2(count)}`;
+---
+<section
+  class="carousel"
+  aria-roledescription="carousel"
+  aria-labelledby={`${uid}-label`}
+  data-per-view={slidesPerView}
+  data-min-slide-width={minSlideWidth}
+  data-autoplay={autoplay ? '' : undefined}
+  data-interval={interval}
+  style={`--carousel-per-view: ${per}; --carousel-index: 0; --carousel-interval: ${interval}ms;`}
+>
+  <div class="carousel-bar">
+    {/* Shown by the script: without JS there is no rotation to pause. */}
+    {autoplay && (
+      <button type="button" class="btn btn-secondary btn-sm" data-play hidden>
+        <svg class="carousel-icon" data-icon="pause" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><line x1="5.5" y1="3" x2="5.5" y2="13" /><line x1="10.5" y1="3" x2="10.5" y2="13" /></svg>
+        <svg class="carousel-icon" data-icon="play" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false" style="display: none"><polygon points="5 3 13 8 5 13" /></svg>
+        <span data-play-text>Pause</span> <span class="visually-hidden">slide show</span>
+      </button>
+    )}
+    <span id={`${uid}-label`} class="carousel-label">{label}</span>
+  </div>
+  {autoplay && <div class="carousel-progress" aria-hidden="true" data-progress></div>}
+  <div class="carousel-viewport">
+    <div id={`${uid}-track`} class="carousel-track">
+      {slides.map((s, i) => (
+        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
+          <img src={s.src} alt={s.alt} width={width} height={height} loading={i < slidesPerView ? 'eager' : 'lazy'} decoding="async" />
+        </div>
+      ))}
+    </div>
+  </div>
+  {/* Project case: ← counter → centered under the slides (in the DS they sit on the right of the top bar). */}
+  <div class="carousel-controls">
+    <div class="carousel-nav">
+      <button type="button" class="btn btn-secondary btn-sm" aria-controls={`${uid}-track`} data-dir="-1">
+        <svg class="carousel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><polyline points="10 3 5 8 10 13" /></svg>
+        <span class="visually-hidden">Previous slide</span>
+      </button>
+      <span class="carousel-counter" aria-hidden="true" data-counter>{counter}</span>
+      <button type="button" class="btn btn-secondary btn-sm" aria-controls={`${uid}-track`} data-dir="1">
+        <svg class="carousel-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false"><polyline points="6 3 11 8 6 13" /></svg>
+        <span class="visually-hidden">Next slide</span>
+      </button>
+    </div>
+  </div>
+  {picker && (
+    <ul class="carousel-picker" aria-label="Choose slide" data-picker></ul>
+  )}
+  <span class="visually-hidden" aria-live="polite" aria-atomic="true" data-status></span>
+</section>
+
+<style>
+  /* Project case: the slides are images of a LinkedIn carousel, framed like .article-cover. */
+  .carousel-slide img { display: block; width: 100%; height: auto; border: var(--border-thin) solid var(--line); border-radius: var(--radius-sm); }
+  .carousel { margin: 0 0 var(--space-8); }
+  .carousel-controls { display: flex; justify-content: center; }
+  .carousel-controls .carousel-nav { align-items: center; gap: var(--space-4); }
+</style>
+
+<script>
+  // Behaviour of the React Carousel in bereg-ds 1.6.0.
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  for (const root of document.querySelectorAll<HTMLElement>('section.carousel')) {
+    const track = root.querySelector<HTMLElement>('.carousel-track')!;
+    const viewport = root.querySelector<HTMLElement>('.carousel-viewport')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.carousel-slide')];
+    const counterEl = root.querySelector<HTMLElement>('[data-counter]')!;
+    const statusEl = root.querySelector<HTMLElement>('[data-status]')!;
+    const pickerEl = root.querySelector<HTMLElement>('[data-picker]');
+    const [prevBtn, nextBtn] = root.querySelectorAll<HTMLButtonElement>('.carousel-nav button');
+    const slidesPerView = Number(root.dataset.perView) || 1;
+    const minSlideWidth = Number(root.dataset.minSlideWidth) || 15;
+    const count = slides.length;
+    let fit = slidesPerView;
+    let index = 0;
+    let announce = false;
+
+    const render = () => {
+      const perView = Math.max(1, Math.min(fit, count));
+      const positions = Math.max(1, count - perView + 1);
+      const current = Math.min(index, positions - 1);
+      root.style.setProperty('--carousel-per-view', String(perView));
+      root.style.setProperty('--carousel-index', String(current));
+      slides.forEach((el, i) => el.toggleAttribute('inert', i < current || i >= current + perView));
+      const first = current + 1;
+      const last = Math.min(current + perView, count);
+      counterEl.textContent = first === last ? `${pad2(first)} / ${pad2(count)}` : `${pad2(first)}–${pad2(last)} / ${pad2(count)}`;
+      // Status is filled only after a change, so it is not read on page load.
+      if (announce) statusEl.textContent = first === last ? `Slide ${first} of ${count}` : `Slides ${first} to ${last} of ${count}`;
+      if (pickerEl) {
+        if (pickerEl.childElementCount !== positions) {
+          pickerEl.replaceChildren(...Array.from({ length: positions }, (_, i) => {
+            const li = document.createElement('li');
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'btn btn-secondary btn-sm';
+            b.setAttribute('aria-controls', track.id);
+            b.innerHTML = `<span class="visually-hidden">Slide</span> ${pad2(i + 1)}`;
+            b.addEventListener('click', () => goTo(i));
+            li.append(b);
+            return li;
+          }));
+        }
+        pickerEl.hidden = positions <= 1;
+        [...pickerEl.querySelectorAll('button')].forEach((b, i) => (i === current ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      }
+      return positions;
+    };
+    const goTo = (i: number) => {
+      const positions = Math.max(1, count - Math.max(1, Math.min(fit, count)) + 1);
+      index = ((i % positions) + positions) % positions; // wraps from the last position to the first
+      announce = true;
+      render();
+      sync();
+    };
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    // Fewer slides in a narrow container: each slide at least minSlideWidth rem.
+    const measure = (w: number) => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      fit = Math.max(1, Math.min(slidesPerView, Math.floor((w + gap) / (minSlideWidth * rem + gap))));
+      index = Math.min(index, Math.max(0, count - Math.min(fit, count)));
+      render();
+    };
+    measure(track.getBoundingClientRect().width);
+    if ('ResizeObserver' in window) new ResizeObserver(([e]) => measure(e.contentRect.width)).observe(track);
+
+    // Swipe on touch screens: 40px, as in the DS.
+    let x: number | null = null;
+    viewport.addEventListener('pointerdown', (e) => { x = e.clientX; });
+    viewport.addEventListener('pointerup', (e) => {
+      if (x === null) return;
+      const dx = e.clientX - x;
+      x = null;
+      if (dx < -40) goTo(index + 1);
+      if (dx > 40) goTo(index - 1);
+    });
+
+    // Autoplay, as in the DS: a Pause / Play button first, a progress line, pause while the pointer is over the
+    // carousel, stop when keyboard focus comes in (restart only from the button), never start with reduced motion,
+    // status silent while it rotates.
+    const autoplay = root.hasAttribute('data-autoplay');
+    const interval = Number(root.dataset.interval) || 5000;
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-play]');
+    const progress = root.querySelector<HTMLElement>('[data-progress]');
+    let playing = autoplay && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hover = false;
+    let timer = 0;
+    function sync() {
+      clearTimeout(timer);
+      const running = autoplay && playing && !hover;
+      statusEl.setAttribute('aria-live', running ? 'off' : 'polite');
+      if (progress) {
+        // A new fill for each slide restarts the CSS animation.
+        const fill = document.createElement('span');
+        fill.className = 'carousel-progress-fill';
+        progress.replaceChildren(...(running ? [fill] : []));
+      }
+      if (playBtn) {
+        playBtn.querySelector<HTMLElement>('[data-play-text]')!.textContent = playing ? 'Pause' : 'Play';
+        playBtn.querySelector<SVGElement>('[data-icon="pause"]')!.style.display = playing ? '' : 'none';
+        playBtn.querySelector<SVGElement>('[data-icon="play"]')!.style.display = playing ? 'none' : '';
+      }
+      if (running) timer = window.setTimeout(() => goTo(index + 1), interval);
+    }
+    if (autoplay && playBtn) {
+      playBtn.hidden = false;
+      playBtn.addEventListener('click', () => { playing = !playing; sync(); });
+      root.addEventListener('mouseenter', () => { hover = true; sync(); });
+      root.addEventListener('mouseleave', () => { hover = false; sync(); });
+      let pointer = false;
+      root.addEventListener('pointerdown', () => { pointer = true; setTimeout(() => { pointer = false; }, 0); }, true);
+      root.addEventListener('focusin', (e) => {
+        const from = e.relatedTarget as Node | null;
+        if (!pointer && !(from && root.contains(from)) && playing) { playing = false; sync(); }
+        pointer = false;
+      });
+      sync();
+    }
+  }
+</script>

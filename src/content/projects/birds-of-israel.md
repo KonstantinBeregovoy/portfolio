@@ -23,7 +23,7 @@ I led the product and the design. Most of the code was written by an AI agent (C
 ## What is inside
 
 - **Species from open data.** The list of 566 species, their names in four languages and their status in Israel come from Wikidata and Wikipedia. 265 names were corrected by the titles of Wikipedia articles.
-- **A photo for every species, a voice for 446.** Photos from Wikimedia Commons, voices from Commons, xeno-canto, the Berlin Animal Sound Archive and iNaturalist, only with licences that allow it. Every author is credited on the bird's page.
+- **A photo for every species, a voice for 444.** Photos from Wikimedia Commons, voices from Commons, xeno-canto, the Berlin Animal Sound Archive and iNaturalist, only with licences that allow it. Every author is credited on the bird's page.
 - **Who lives where.** A map of Israel in 9 regions shows where and in which season each bird is found, with months of stay checked against sources.
 - **"What did you see?"** An identifier picks birds by size, up to three colours, place, region and month, and explains why each bird fits.
 - **A bird in 3D.** The common myna, rebuilt from Feather's procedural bird: it sings, hops, pecks and flies.

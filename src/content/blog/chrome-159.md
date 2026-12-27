@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75371747304586526
 featured: false
 ---
 
+![Chrome 159, 4 features worth knowing: cross-origin iframe prerender, AccentColor follows accent-color, single-axis scroll snap, Sanitizer javascriptURLs option.](images/chrome-159/1.jpg)
+
 ## Prerendering cross-origin iframes
 
 A prerendered page used to hold cross-origin iframes until activation. Now the page can opt in with one response header, and the iframes load during prerender too.

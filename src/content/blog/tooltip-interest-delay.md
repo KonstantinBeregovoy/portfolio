@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:74984152727275765
 featured: false
 ---
 
+<video src="/blog/tooltip-interest-delay/video.mp4" poster="/blog/tooltip-interest-delay/poster.jpg" controls playsinline preload="none" width="1114" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording: the first tooltip appears after a delay, the next ones appear at once"></video>
+
 A common tooltip problem: too fast, and it's annoying for a cursor just passing by. Add a delay, and it's too slow for someone intentionally moving between icons.
 
 The usual fix is a chunk of React state: setTimeout, clearTimeout, useRef, useState, useContext, all built to track one thing: is the toolbar "warm"

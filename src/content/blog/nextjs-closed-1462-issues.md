@@ -18,6 +18,8 @@ carousel:
       alt: 'Confidence, not guesses: a high bar to close, no blind trust, a safety net, a human final say.'
     - src: /blog/nextjs-closed-1462-issues/slide-05.webp
       alt: 'Most were already fixed: already fixed 37%, duplicate 19%, expected behavior 16%, not reproducible 6%, obsolete version 5%, other 17%.'
+    - src: /blog/nextjs-closed-1462-issues/slide-06.webp
+      alt: 'My take: an agent won''t solve who owns the backlog. Evidence over guesses.'
 featured: false
 ---
 

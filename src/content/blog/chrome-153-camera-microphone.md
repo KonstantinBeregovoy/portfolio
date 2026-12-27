@@ -18,6 +18,8 @@ carousel:
       alt: 'Browser support: 0 formal positions stated by WebKit and Mozilla.'
     - src: /blog/chrome-153-camera-microphone/slide-05.webp
       alt: 'My take: great pattern, premature proposal.'
+    - src: /blog/chrome-153-camera-microphone/slide-06.webp
+      alt: 'Take action: support the issues, not the post. WebKit #651, Mozilla #1392.'
 featured: false
 ---
 

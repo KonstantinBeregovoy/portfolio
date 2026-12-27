@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75230353560620195
 featured: false
 ---
 
+<video src="/blog/plain-a11y-linkedin-profile/video.mp4" poster="/blog/plain-a11y-linkedin-profile/poster.jpg" controls playsinline preload="none" width="1028" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording: Plain A11y is added from the Chrome Web Store and finds 20 issues on a LinkedIn profile"><track kind="captions" src="/blog/plain-a11y-linkedin-profile/captions.vtt" srclang="en" label="English"></video>
+
 I checked my own LinkedIn profile.
 
 I found 20 accessibility issues in one click.

@@ -18,6 +18,12 @@ carousel:
       alt: 'Mobile keyboard: autocapitalize, enterkeyhint and spellcheck.'
     - src: /blog/html-attributes-worth-using/slide-05.webp
       alt: 'Loading and media: fetchpriority, poster and accept.'
+    - src: /blog/html-attributes-worth-using/slide-06.webp
+      alt: 'Content and state: contenteditable, hidden, translate.'
+    - src: /blog/html-attributes-worth-using/slide-07.webp
+      alt: 'The full list: inert, autocapitalize, form, fetchpriority, enterkeyhint, poster, contenteditable, spellcheck, novalidate, formnovalidate, hidden, autofocus, translate, accept.'
+    - src: /blog/html-attributes-worth-using/slide-08.webp
+      alt: 'My take: at Payouts we used inert behind our own modals. Then we moved to dialog with showModal(). Now the browser does it for us.'
 featured: false
 ---
 

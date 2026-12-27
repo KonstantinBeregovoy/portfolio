@@ -18,6 +18,10 @@ carousel:
       alt: 'The more AI code, the less experience in the room: median years go from 15 at 0% AI to 12 at 100% AI.'
     - src: /blog/state-of-ai-2026-usage/slide-05.webp
       alt: 'Refactoring is still real work: 47% of AI-generated code is rewritten before use.'
+    - src: /blog/state-of-ai-2026-usage/slide-06.webp
+      alt: 'Frontend work is first-class, not an edge case. Generated code: helper functions 4,715, frontend components 4,434, tests 4,416.'
+    - src: /blog/state-of-ai-2026-usage/slide-07.webp
+      alt: 'My take: "54% AI-generated code" reads like a productivity headline. The real story: going full-AI skews junior, not senior.'
 featured: false
 ---
 

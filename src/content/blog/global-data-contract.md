@@ -18,6 +18,8 @@ carousel:
       alt: 'One object, self-describing: a config where each column has a header, a key and a content type.'
     - src: /blog/global-data-contract/slide-05.webp
       alt: 'What changed: 3x R&D velocity, plug-and-play assembly, zero-drift execution.'
+    - src: /blog/global-data-contract/slide-06.webp
+      alt: 'My take: a contract isn''t paperwork in a repo. It''s the operational architecture of the entire system.'
 featured: false
 ---
 

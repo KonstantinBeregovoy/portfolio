@@ -18,6 +18,8 @@ carousel:
       alt: 'Employee: nothing in the flow will give you a break, so design your own. Cap parallel tasks, keep part of the work for your own hands.'
     - src: /blog/ai-brain-fry/slide-05.webp
       alt: 'Lead: manage the review load, not the volume of code. Owner: output grows faster than people''s capacity to judge it.'
+    - src: /blog/ai-brain-fry/slide-06.webp
+      alt: 'The takeaway: AI does not create a full day of peak cognition. It packs more demanding judgment into the same day.'
 featured: false
 ---
 

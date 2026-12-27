@@ -18,6 +18,18 @@ carousel:
       alt: 'Chart from the survey: how frequently developers use AI tools to generate or refactor code.'
     - src: /blog/state-of-web-dev-ai-2026/slide-05.webp
       alt: 'Chart: Claude Code and the rise of coding agents, usage and sentiment for each agent.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-06.webp
+      alt: 'Chart: which models people or their companies pay for. Claude 69%, ChatGPT 49%, Google Gemini 32%, none 17%.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-07.webp
+      alt: 'Chart: monthly spend on AI tools. $0 for 40%, $1 to $20 for 22%, $20 to $50 for 19%, $50 to $100 for 7%, $100 to $500 for 10%.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-08.webp
+      alt: 'Charts: "We''re currently in an AI bubble", 37% agree and 33% strongly agree. "AI tools are a threat to my job security", 31% agree and 13% strongly agree.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-09.webp
+      alt: 'Chart: general AI risks. Job displacement 48%, military use of AI 45%, environmental impact 40%, AI slop takeover 34%.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-10.webp
+      alt: 'Chart: top pain points. Hallucination and inaccuracies 64%, code quality 53%, lack of context 38%, financial costs 32%.'
+    - src: /blog/state-of-web-dev-ai-2026/slide-11.webp
+      alt: 'Let''s discuss: what''s the AI-to-human code ratio in your team right now? 28% in 2025, 54% in 2026.'
 featured: false
 ---
 

@@ -18,6 +18,8 @@ carousel:
       alt: 'Storing passwords. Fast hash: MD5, SHA-1, SHA-256, cheap to brute-force on a GPU. Slow hash: bcrypt, scrypt, Argon2, the right choice.'
     - src: /blog/web-crypto-hash-passwords/slide-05.webp
       alt: 'NIST SP 800-63B: length over composition rules, no forced periodic changes, 8+ characters and passphrases, block breached and common passwords.'
+    - src: /blog/web-crypto-hash-passwords/slide-06.webp
+      alt: 'My take: Web Crypto covers the common hashes. A fast hash for stored passwords ends the code review.'
 featured: false
 ---
 

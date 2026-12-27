@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75353725444981022
 featured: false
 ---
 
+![Adaptive Dark Mode. No dark theme? Safari converts the page. color-scheme: light dark stays untouched, color-scheme: light only opts out.](images/safari-adaptive-dark-mode/1.jpg)
+
 Safari 27.3 beta now turns light websites dark on its own. Even sites that never shipped a dark theme.
 
 The feature is called Adaptive Dark Mode. The user switches the system to dark, opens a bright site, and Safari shows a preview. One tap on "Try" and the page goes dark.

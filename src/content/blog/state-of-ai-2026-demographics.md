@@ -18,6 +18,12 @@ carousel:
       alt: 'One demographic''s experience of AI: 88% identify as men, 78% as white.'
     - src: /blog/state-of-ai-2026-demographics/slide-05.webp
       alt: 'From the comments: "A completely wrong answer is easy to catch. The expensive ones are 90% correct." Anton Abolnikov.'
+    - src: /blog/state-of-ai-2026-demographics/slide-06.webp
+      alt: 'From the comments, Orit Brander: "The percentage of AI-generated code feels like a weak proxy for review risk. What matters more is whether the author can explain the logic."'
+    - src: /blog/state-of-ai-2026-demographics/slide-07.webp
+      alt: 'From the comments, Boris Maramchin: "We are still in a zone of turbulence caused by the speed of change. Trust in AI itself will probably grow only through real experience."'
+    - src: /blog/state-of-ai-2026-demographics/slide-08.webp
+      alt: 'The takeaway: ownership, not adoption. "Can you explain what shipped, unprompted?" That''s the metric nobody''s tracking yet.'
 featured: false
 ---
 

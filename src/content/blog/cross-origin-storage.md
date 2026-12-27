@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75345488708280934
 featured: false
 ---
 
+![One file, one copy, found by its hash. Today 5 sites make 5 downloads of one model. With Cross-Origin Storage, 5 sites share 1 copy.](images/cross-origin-storage/1.jpg)
+
 It's called Cross-Origin Storage (COS). A site asks for a file by its hash, not by its URL. If another site already downloaded that exact file, the browser can give it the same copy.
 
 ## Why it matters

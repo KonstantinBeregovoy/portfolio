@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00.000 --> 00:03.400
+Iframes never knew how tall
+their content actually was.
+
+00:03.700 --> 00:08.500
+The old fix was a hack: postMessage,
+manual resize, a visible delay and jump.
+
+00:08.800 --> 00:11.200
+Chrome 154 shipped a native
+solution — frame-sizing.
+
+00:11.500 --> 00:14.600
+The height just adjusts, smoothly,
+with zero extra code.

@@ -18,6 +18,8 @@ carousel:
       alt: 'Interaction and diagnostics tools: page_interactions, list_network_requests, get_network_request, evaluate_javascript, browser_console_messages, browser_dialogs.'
     - src: /blog/safari-mcp-server/slide-05.webp
       alt: 'Responsive tools and constraints: set_viewport_size, set_emulated_media. An isolated session with no cookies, one automation session at a time.'
+    - src: /blog/safari-mcp-server/slide-06.webp
+      alt: 'Where this fits: Chrome DevTools MCP from Google, Safari MCP from Apple, Firefox MCP not yet announced. Privacy note: everything runs locally.'
 featured: false
 ---
 

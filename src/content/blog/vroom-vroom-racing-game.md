@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75342250557283450
 featured: false
 ---
 
+<video src="/blog/vroom-vroom-racing-game/video.mp4" poster="/blog/vroom-vroom-racing-game/poster.jpg" controls playsinline preload="none" width="1080" height="496" style="max-width: 100%; height: auto" aria-label="Vroom Vroom on a phone: the countdown, the start, six cars race across the desk"><track kind="captions" src="/blog/vroom-vroom-racing-game/captions.vtt" srclang="en" label="English"></video>
+
 My son and I shipped a racing game. He was the game designer and on the QA team. I was the tech lead. An AI agent wrote most of the code.
 
 Vroom Vroom is a top-down racing game for kids. Tiny cars race across a kitchen table, bump into each other and grab items from boxes. On a phone you steer by touch, and tilt steering can be turned on in settings. You can race bots offline or friends online, in Hebrew, English, Russian or Ukrainian.

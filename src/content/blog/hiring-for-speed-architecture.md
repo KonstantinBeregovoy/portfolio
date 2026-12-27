@@ -18,6 +18,8 @@ carousel:
       alt: 'Resilient over fast. Accessibility is a spectrum, not a checkbox. AI-generated code needs more rigor, not less.'
     - src: /blog/hiring-for-speed-architecture/slide-05.webp
       alt: 'Proof outside of work hours, an EdTech chess platform: 20+ schools, 13+ instructors, about 90% of the code is AI-written, 100% of the architecture decisions are mine.'
+    - src: /blog/hiring-for-speed-architecture/slide-06.webp
+      alt: 'I treat AI as a force multiplier, not a shortcut. And architecture as the thing that lets a team actually use that multiplier.'
 featured: false
 ---
 

@@ -22,6 +22,8 @@ This approach accelerates feature delivery, but it leaves Safari and Firefox out
 
 The justification is security. Because the browser owns the UI rendering, it trusts the click as an explicit user intent, eliminating spoofing and clickjacking risks. You can see the resulting rigid UI layout in the official demo app catalog layout.
 
+![The install Element Store demo: Application, Chess Master and Marketplace, each with the same Install button.](images/install-element-pwa/demo-app-catalog.png)
+
 ## Cross-Origin Installation: Building PWA Storefronts
 
 The real architectural shift here is cross-origin capability. Historically, PWA installation was strictly bound to the current origin. You could not trigger an installation for an application hosted on a different domain.
@@ -96,6 +98,8 @@ The tag fires standard events that you can listen to for analytics and flow trac
 ## \<install\> Element vs. Web Install API
 
 Chrome and Edge are simultaneously running trials for the imperative Web Install API (navigator.install()). Here is the architectural contrast:
+
+![The install element vs the Web Install API: declarative HTML vs imperative JavaScript, low vs higher complexity, high vs low browser trust, no custom styling vs full UI customization, fallback in inner HTML vs manual feature detection.](images/install-element-pwa/install-vs-web-install-api.png)
 
 ## Local Testing
 

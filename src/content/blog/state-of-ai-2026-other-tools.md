@@ -18,6 +18,8 @@ carousel:
       alt: 'App generation and code review: "None" 4,910 for app generators. CodeRabbit 707, GitHub Copilot 659, Claude Code 290.'
     - src: /blog/state-of-ai-2026-other-tools/slide-05.webp
       alt: 'What this means: coding agents are eating app-builders, editor loyalty is sticky, a purpose-built bot beats general assistants.'
+    - src: /blog/state-of-ai-2026-other-tools/slide-06.webp
+      alt: 'My take, my own stack over the last 3 years: from VS Code to Cursor to Cursor plus Claude. App generators: v0 and Bolt dropped, Lovable staying.'
 featured: false
 ---
 

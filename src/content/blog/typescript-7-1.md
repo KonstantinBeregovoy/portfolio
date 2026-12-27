@@ -18,6 +18,12 @@ carousel:
       alt: 'es2026 is a stable target and lib: Math.sumPrecise(), Array.fromAsync(). New in esnext: Promise.allKeyed().'
     - src: /blog/typescript-7-1/slide-05.webp
       alt: 'Vue, Svelte, Astro inside tsc: content mappers with --runExternalCode, a new API, tsc as WebAssembly (experimental).'
+    - src: /blog/typescript-7-1/slide-06.webp
+      alt: 'Check before you bump: stricter distributive conditional types, and regenerated DOM types in lib.d.ts may change type-checking in existing code.'
+    - src: /blog/typescript-7-1/slide-07.webp
+      alt: 'Everything in 7.1, the full list: speed, modules, es2026, esnext, tooling and what can break.'
+    - src: /blog/typescript-7-1/slide-08.webp
+      alt: 'Upgrade in its own PR: bump the version and run the type-check, fix the stricter conditional types, only then turn on content mappers.'
 featured: false
 ---
 

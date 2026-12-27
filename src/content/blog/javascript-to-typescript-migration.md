@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75360216104120770
 featured: false
 ---
 
+![Big codebase, one strategy. Three migration speeds: the design system fully and first, the analytics app by a weekly plan, the core app only on big rewrites.](images/javascript-to-typescript-migration/1.jpg)
+
 We migrated a large product from JavaScript to TypeScript at three different speeds. All three worked.
 
 This was at Perimeter 81. Same idea everywhere, but each project took its own path.

@@ -18,6 +18,8 @@ carousel:
       alt: 'Four setups, part 2. Contract tool only: passes, thinner. Skill and contract tool: passes, fullest.'
     - src: /blog/design-system-skill-and-contract-tool/slide-05.webp
       alt: 'Where this actually matters: the gap opens up once you''re at dozens of components spread across packages.'
+    - src: /blog/design-system-skill-and-contract-tool/slide-06.webp
+      alt: 'The takeaway: the fix isn''t more AI. It''s governance. Intent, precision, verification.'
 featured: false
 ---
 

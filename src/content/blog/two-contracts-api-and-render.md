@@ -18,6 +18,8 @@ carousel:
       alt: 'One pattern, not N contracts: a widget config with a list of type and field descriptors.'
     - src: /blog/two-contracts-api-and-render/slide-05.webp
       alt: 'Know which layer a change belongs to: a new display mode doesn''t touch the backend, a user stays a user, extend and never rename or delete.'
+    - src: /blog/two-contracts-api-and-render/slide-06.webp
+      alt: 'Over to you: where do you draw the line between a simple config change and something that needs a new contract entirely?'
 featured: false
 ---
 

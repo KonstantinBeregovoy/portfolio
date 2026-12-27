@@ -18,6 +18,8 @@ carousel:
       alt: 'Discovery vs. fidelity: the tag does not get you found more often, it gets you represented correctly once found.'
     - src: /blog/link-to-markdown/slide-05.webp
       alt: 'Not every page needs this: docs and support centers, public marketing pages, fintech and edtech, private content.'
+    - src: /blog/link-to-markdown/slide-06.webp
+      alt: 'My take: :focus-visible reached Safari through community crowdfunding. Are you shipping .md versions of your pages yet, or still waiting for proof it matters?'
 featured: false
 ---
 

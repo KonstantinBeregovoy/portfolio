@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75396593313113866
 featured: false
 ---
 
+![AI chats stutter in screen readers. Fix: announce the finished reply once. One live region, "Loading" every 5 seconds, ariaNotify().](images/ai-chat-screen-readers-arianotify/1.jpg)
+
 Your AI chat may be unusable with a screen reader. Streaming makes it read every chunk, and the reply stutters.
 
 The fix: announce the finished reply once. And now there is a native way to do it in every major browser: `ariaNotify()`.

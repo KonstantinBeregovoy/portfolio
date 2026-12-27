@@ -18,6 +18,10 @@ carousel:
       alt: 'One reload beats app review: no store review queue, no multi-day rollout.'
     - src: /blog/pwa-without-service-worker/slide-05.webp
       alt: 'Two products, same decision: live chess matches need a connection, and caching financial state is a liability.'
+    - src: /blog/pwa-without-service-worker/slide-06.webp
+      alt: 'What we kept: manifest, icons, display: standalone, HTTPS. What we skipped: Service Worker, Workbox, Cache Storage, offline UI.'
+    - src: /blog/pwa-without-service-worker/slide-07.webp
+      alt: 'Takeaway: installable isn''t all-or-nothing. You can ship a PWA without buying offline along with it.'
 featured: false
 ---
 

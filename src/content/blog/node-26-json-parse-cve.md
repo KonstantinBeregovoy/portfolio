@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75396923181409198
 featured: false
 ---
 
+![JSON.parse() in Node.js 26, CVE-2026-143945, critical. Node.js 22 and 24 are not affected. Up to 26.15.0: upgrade to 26.15.1, then restart every process and every old container.](images/node-26-json-parse-cve/1.jpg)
+
 `JSON.parse()` threw a SyntaxError. You caught it. The process kept running with corrupted memory.
 
 That is CVE-2026-143945. Critical. In Node 26.

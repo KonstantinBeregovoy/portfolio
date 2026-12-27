@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75008277202523258
 featured: false
 ---
 
+<video src="/blog/toast-queue-accessibility/video.mp4" poster="/blog/toast-queue-accessibility/poster.jpg" controls playsinline preload="none" width="1866" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording: toast notifications appear one after another in the toast-queue playground"></video>
+
 Everyone can throw together a div that fades in and out. The hard part is managing screen reader announcements, keyboard focus, and queue behavior when five toasts fire at once.
 
 That is exactly what toast-queue by André Ruffert solves.

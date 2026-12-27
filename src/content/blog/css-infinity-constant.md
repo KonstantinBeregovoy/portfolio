@@ -18,6 +18,14 @@ carousel:
       alt: 'A z-index nothing can beat: calc(infinity) caps out at 2147483647.'
     - src: /blog/css-infinity-constant/slide-05.webp
       alt: 'Freezing animations for inspection: animation-duration: calc(infinity * 1s).'
+    - src: /blog/css-infinity-constant/slide-06.webp
+      alt: 'Clamp with no floor or ceiling: calc(-infinity * 1px) and calc(infinity * 1px) instead of -99999px and 99999px.'
+    - src: /blog/css-infinity-constant/slide-07.webp
+      alt: 'A cleaner prefers-reduced-motion: animation-delay: calc(infinity * 1s), so the animation never starts.'
+    - src: /blog/css-infinity-constant/slide-08.webp
+      alt: 'Not a silver bullet. The fallback trap: unsupported browsers drop the whole declaration. The stacking context illusion: z-index: calc(infinity) still respects the stacking tree.'
+    - src: /blog/css-infinity-constant/slide-09.webp
+      alt: 'It doesn''t do anything 999999px couldn''t. It''s about explicit intent in code. Keep it as progressive enhancement.'
 featured: false
 ---
 

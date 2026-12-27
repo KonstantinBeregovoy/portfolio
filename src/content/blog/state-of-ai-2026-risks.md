@@ -18,6 +18,8 @@ carousel:
       alt: 'Same tool, different lens: 58% of women and non-binary respondents rank environmental impact as a top risk, compared with 37% of men.'
     - src: /blog/state-of-ai-2026-risks/slide-05.webp
       alt: 'Truthfulness tops the wish list, ahead of long-term memory, up-to-date knowledge and accountability.'
+    - src: /blog/state-of-ai-2026-risks/slide-06.webp
+      alt: 'My take: risk and pain point sit on the same axis: trust. Happiness with AI tools: 3.4 out of 5, flat year over year.'
 featured: false
 ---
 

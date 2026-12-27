@@ -18,6 +18,8 @@ carousel:
       alt: 'What actually moves the needle: fewer font variants, fewer requests and a cleaner order.'
     - src: /blog/critical-rendering-path/slide-05.webp
       alt: 'Where to start today: open the Network tab, disable cache and hard reload, check what loads before Start Render, look at CSS and sync scripts at the top.'
+    - src: /blog/critical-rendering-path/slide-06.webp
+      alt: 'Your turn: what''s the last render-blocking thing you found hiding in someone''s <head>?'
 featured: false
 ---
 

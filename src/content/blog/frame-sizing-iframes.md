@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75096149739046051
 featured: false
 ---
 
+<video src="/blog/frame-sizing-iframes/video.mp4" poster="/blog/frame-sizing-iframes/poster.jpg" controls playsinline preload="none" width="1212" height="720" style="max-width: 100%; height: auto" aria-label="Side by side: an iframe resized with postMessage() jumps, an iframe with frame-sizing grows smoothly"><track kind="captions" src="/blog/frame-sizing-iframes/captions.vtt" srclang="en" label="English"></video>
+
 That's why every embeddable widget, comment box, chat panel, third-party form ships with the same hack: measure the content inside, `postMessage()` the height to the parent, resize on the outside. Fragile, verbose, and it breaks the moment the content changes without you remembering to re-measure.
 
 Chrome 154 just shipped a native fix: frame-sizing.

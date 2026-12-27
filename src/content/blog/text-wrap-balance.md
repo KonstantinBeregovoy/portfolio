@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:74525933085032570
 featured: false
 ---
 
+<video src="/blog/text-wrap-balance/video.mp4" poster="/blog/text-wrap-balance/poster.jpg" controls playsinline preload="none" width="996" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording: article headings with different text-wrap values as the window is resized"></video>
+
 A single word hanging on its own line can ruin a beautiful UI. We’ve all been there: manually adding `<br>` tags or inserting non-breaking spaces to make a title look "right."
 
 But what happens when the screen size changes? Those manual fixes usually end up breaking the layout all over again.

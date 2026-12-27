@@ -18,6 +18,8 @@ carousel:
       alt: 'AliExpress, 20M daily visits: 139 GB saved per year at 19 bytes a visit.'
     - src: /blog/dead-line-of-code-at-scale/slide-05.webp
       alt: 'One project, one month: a 10x build artifact, from 17 MB to 168 MB.'
+    - src: /blog/dead-line-of-code-at-scale/slide-06.webp
+      alt: 'The question: when a team accepts extra weight to ship faster, who owns the decision to revisit it, and when?'
 featured: false
 ---
 

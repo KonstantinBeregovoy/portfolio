@@ -22,4 +22,4 @@ The ecosystem is already moving this way. ESLint, VS Code, and other dev tools a
 
 For anyone shipping to production at scale, interoperability is no longer optional. Baseline Alerts are how you systematize adoption instead of leaving it to chance.
 
-(The link is in the first comment on LinkedIn.)
+Check out [Baseline Alerts](https://webstatus.dev/).

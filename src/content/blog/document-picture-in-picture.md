@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75349605688231526
 featured: false
 ---
 
+![Picture-in-Picture, not just for video. Timers, players, call controls. Chrome 116+, Edge 116+, Firefox 151+, no Safari.](images/document-picture-in-picture/1.jpg)
+
 Any HTML element can float in its own window, on top of every other app. Not just video.
 
 This is the Document Picture-in-Picture API. You call `requestWindow()` and move your element into the new window.

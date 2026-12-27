@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75124681593968066
 featured: false
 ---
 
+<video src="/blog/sticky-header-changes-background/video.mp4" poster="/blog/sticky-header-changes-background/poster.jpg" controls playsinline preload="none" width="768" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording: the page scrolls and the sticky header seems to change its background with each section"></video>
+
 Many sticky headers swap their background on scroll with a JS listener. There is a pure CSS way.
 
 The header stays transparent forever. The color change is fake.

@@ -53,4 +53,10 @@ Not switching stacks over this, but watching closely - whatever lands for React 
 
 Are your teams choosing lightweight CLIs over heavy MCP for browser automation, or is MCP still your default despite the token cost? Let's discuss
 
-(Links to the core tools are in the first comment on LinkedIn.)
+Sources and tools mentioned:
+
+- [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) (repo, CLI and `--slim` mode)
+- [The 17K token discovery cost issue](https://github.com/ChromeDevTools/chrome-devtools-mcp/issues/340)
+- [Signal Graph and DI Graph](https://developer.chrome.com/blog/devtools-for-agents-3p-tools), the Chrome for Developers announcement
+- [@playwright/cli](https://playwright.dev/agent-cli/introduction)
+- [agent-browser](https://github.com/vercel-labs/agent-browser) (Vercel)

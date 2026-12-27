@@ -16,6 +16,8 @@ Most of us do this by default. But the HTML specification actually provides a se
 
 Watch this screen recording with VoiceOver. I promised myself I’d record it this way to show you the "out-of-the-box" magic.
 
+<video src="/blog/html-output-tag/video.mp4" poster="/blog/html-output-tag/poster.jpg" controls playsinline preload="none" width="1280" height="720" style="max-width: 100%; height: auto" aria-label="Screen recording with VoiceOver: a slider and a number field change, and the result in the output element is announced"></video>
+
 When the information inside an `<output>` tag changes, browsers notify assistive technologies by default. You don't need to manually add `aria-live="polite"` or write extra JS to manage announcements - that is the element’s native behavior.
 
 The Code Example:

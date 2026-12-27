@@ -18,6 +18,8 @@ carousel:
       alt: 'Cascade and motion: cascade layers, :is() and :where(), scroll-driven animations. The last one is not Baseline.'
     - src: /blog/css-features-no-build-step/slide-05.webp
       alt: 'Viewport, direction, entry: dvh, svh, lvh, logical properties, @starting-style.'
+    - src: /blog/css-features-no-build-step/slide-06.webp
+      alt: 'My take: less JavaScript in React, more work done by CSS. Scroll-driven animations are not Baseline yet, wrap them in @supports.'
 featured: false
 ---
 

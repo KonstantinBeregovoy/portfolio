@@ -18,6 +18,10 @@ carousel:
       alt: 'Round 3, Lea again: 0 major consumer apps with a persistent toggle in the header.'
     - src: /blog/dark-mode-toggle-debate/slide-05.webp
       alt: 'Three takeaways: not "2 states vs 3", frequency × impact × persistence, the IKEA effect and false-consensus bias.'
+    - src: /blog/dark-mode-toggle-debate/slide-06.webp
+      alt: 'My take: System should always be the default. Override should always be explicit.'
+    - src: /blog/dark-mode-toggle-debate/slide-07.webp
+      alt: 'Reference implementation: three states, one control. System, light and dark, always visible in the header.'
 featured: false
 ---
 

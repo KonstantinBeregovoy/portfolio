@@ -30,6 +30,10 @@ So the team split it. Capability-specific elements instead. `<geolocation>` ship
 
 ## What it does, in practice
 
+![Click the button, three outcomes. First visit: the browser shows the prompt. Previously denied: one-click recovery offered. Already granted: instant refresh, no prompt.](images/geolocation-element/click-outcomes.png)
+
+*What happens when the user clicks the button, based on their permission history*
+
 The element renders a button the browser controls, not you. Click it, and depending on the user's permission history, one of three things happens.
 
 First-time visit: they get asked. Previously denied: they get a shot at undoing that. Already granted: they get a fresh position, no re-prompt.
@@ -95,7 +99,15 @@ One more thing, for debugging. There's an `isValid` / `invalidReason` pair that 
 
 ## The fallback isn't optional yet
 
+![The page loads with a fallback button inside, then feature detection. Chromium 144+: the native element renders. Firefox, Safari, others: the fallback button and the classic API.](images/geolocation-element/fallback-flow.png)
+
+*How the page decides between the native element and the classic API fallback*
+
 Support today is Chromium, and only Chromium. Chrome 144+, Edge 144+, Opera 144+ on desktop. Chrome Android on mobile, and nothing else. Firefox, Safari, every other mobile browser: zero. Firefox and WebKit have both said they're open to implementing it eventually. Eventually isn't now.
+
+![Browser support. Yes: Chrome, Edge and Opera 144+ on desktop, Chrome Android. No: Firefox, Safari and the other mobile browsers.](images/geolocation-element/browser-support.png)
+
+*Support today: Chromium only, on both desktop and mobile*
 
 So the old `navigator.geolocation` fallback still has to be there. All the logic stays in JS, keeping the HTML clean:
 

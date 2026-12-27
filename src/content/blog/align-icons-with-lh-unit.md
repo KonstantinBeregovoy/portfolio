@@ -8,6 +8,8 @@ linkedin: https://www.linkedin.com/feed/update/urn:li:activity:75085092226499051
 featured: false
 ---
 
+<video src="/blog/align-icons-with-lh-unit/video.mp4" poster="/blog/align-icons-with-lh-unit/poster.jpg" controls playsinline preload="none" width="1450" height="720" style="max-width: 100%; height: auto" aria-label="Icons in a list: align-items center, align-items start, and the fix with the lh unit"></video>
+
 This problem shows up in almost every icon list sooner or later.
 
 align-items: center looks clean while the label stays on one line. Once the text wraps to a second line, the icon drifts to the geometric center of the text block instead of staying level with the first line.
@@ -44,4 +46,4 @@ One more rare but real edge case: if the icon ever gets its own font-size differ
 
 Small detail, but small details like this are exactly what "polished" ends up meaning. And it's nice to finally have a real fix, instead of a pixel value picked by eye.
 
-The source is in the comments on LinkedIn.
+Source: Ahmad Shadeed, [Aligning List Icons](https://ishadeed.com/article/aligning-list-icons/).

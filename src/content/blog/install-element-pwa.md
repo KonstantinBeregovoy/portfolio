@@ -1,13 +1,11 @@
 ---
 title: 'The HTML Tag Replacing JavaScript for PWAs: <install>'
-description: 'Managing PWA installation has always meant writing boilerplate JavaScript. We had to capture the beforeinstallprompt event, handle custom UI states, a'
+description: 'Chrome and Edge are introducing a declarative element to Chromium: the <install> tag. It replaces fragile JavaScript boilerplate for PWA installation with a single line of HTML, and it bypasses the W3C standardization process.'
 date: 2026-06-02
 kind: article
-tags: ['web-standards']
+tags: ['web-standards', 'frontend']
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7467589646399627265/
 featured: false
-# Draft: the LinkedIn export lost some code blocks and tag names, and images must be downloaded
-# (media.licdn.com links expire around 29 Oct 2026). Fix, then set draft: false.
-draft: true
 ---
 
 Managing PWA installation has always meant writing boilerplate JavaScript. We had to capture the **beforeinstallprompt** event, handle custom UI states, and manage the installation ceremony entirely in script.
@@ -16,7 +14,7 @@ The Microsoft Edge and Chrome teams are changing this by introducing a declarati
 
 While it eliminates JS overhead, the engineering trade-offs and vendor politics behind it are worth looking into.
 
-### The Trade-off: Chromium Initiative vs. Web Standards
+## The Trade-off: Chromium Initiative vs. Web Standards
 
 This element is driven directly by the Chrome and Edge teams and is currently gated behind a flag in Chromium 148+. It’s another example of dominant vendors forcing platform capabilities forward without waiting for W3C or Interop consensus. **This case looks like two giants simply decided to shape the web around their own business needs, bypassing the standardization stage entirely.**
 
@@ -24,31 +22,68 @@ This approach accelerates feature delivery, but it leaves Safari and Firefox out
 
 The justification is security. Because the browser owns the UI rendering, it trusts the click as an explicit user intent, eliminating spoofing and clickjacking risks. You can see the resulting rigid UI layout in the official demo app catalog layout.
 
-![TODO: image description](https://media.licdn.com/dms/image/v2/D4D12AQGJwR52mw_m-g/article-inline_image-shrink_1500_2232/B4DZ6Ivn1YK4AU-/0/1780410646966?e=1793232000&v=beta&t=pLadMPkyKHfmodlz30IuLrN5UvD3GJsfPrWdNp9LETA)
+![The install Element Store demo: Application, Chess Master and Marketplace, each with the same Install button.](images/install-element-pwa/demo-app-catalog.png)
 
-### Cross-Origin Installation: Building PWA Storefronts
+## Cross-Origin Installation: Building PWA Storefronts
 
 The real architectural shift here is cross-origin capability. Historically, PWA installation was strictly bound to the current origin. You could not trigger an installation for an application hosted on a different domain.
 
 The \<install\> tag removes this restriction via the **installurl** attribute, allowing developers to build decentralized app directories.
 
-### Code Implementation
+## Code Implementation
 
 **1. Same-Origin Installation:** If your current origin points to a manifest with a defined **id**, use a single empty tag:
 
+```html
+<install></install>
+```
+
 **2. Cross-Origin Installation:** Pass the target application domain directly:
 
-If the target app lacks a computed manifest ID, provide it explicitly using manifestid:
+```html
+<install installurl="install app url"></install>
+```
 
-### Native Fallbacks & Under the Hood
+If the target app lacks a computed manifest ID, provide it explicitly using `manifestid`:
+
+```html
+<install
+  installurl="install app url"
+  manifestid="install app url/?source=pwa">
+</install>
+```
+
+## Native Fallbacks & Under the Hood
 
 For unsupported browsers (including Safari and Firefox), the element falls back to rendering its inner HTML. A standard link handles compatibility gracefully:
 
+```html
+<install installurl="install app url">
+  [Launch Awesome App](install app url)
+</install>
+```
+
 To handle feature detection programmatically:
 
-### The IDL Specification
+```js
+if ('HTMLInstallElement' in window) {
+  // Native support verified
+}
+```
+
+## The IDL Specification
 
 The WICG interface details how the element interfaces with the underlying **navigator.install** layer:
+
+```webidl
+[Exposed=Window]
+interface HTMLInstallElement : HTMLElement {
+  [HTMLConstructor] constructor();
+  [CEReactions, ReflectURL] attribute USVString installurl;
+  [CEReactions] attribute USVString manifestid;
+};
+HTMLInstallElement implements InPagePermissionMixin;
+```
 
 The tag fires standard events that you can listen to for analytics and flow tracking:
 
@@ -60,13 +95,13 @@ The tag fires standard events that you can listen to for analytics and flow trac
 
 **Privacy Control:** The element mitigates side-channel attacks natively. Developers cannot query button dimensions via JavaScript to determine whether an app is installed, thereby blocking potential fingerprinting vectors. If installed, the target transitions safely into a "Launch" state.
 
-### \<install\> Element vs. Web Install API
+## \<install\> Element vs. Web Install API
 
 Chrome and Edge are simultaneously running trials for the imperative Web Install API (navigator.install()). Here is the architectural contrast:
 
-![TODO: image description](https://media.licdn.com/dms/image/v2/D4D12AQHk2cR222Gliw/article-inline_image-shrink_1500_2232/B4DZ6IZo08J8AQ-/0/1780404883372?e=1793232000&v=beta&t=D8US2tOam9ZLZmDbUv8pGokQjoipU4ZQJ2TphfAoiuw)
+![The install element vs the Web Install API: declarative HTML vs imperative JavaScript, low vs higher complexity, high vs low browser trust, no custom styling vs full UI customization, fallback in inner HTML vs manual feature detection.](images/install-element-pwa/install-vs-web-install-api.png)
 
-### Local Testing
+## Local Testing
 
 The feature is currently running via Chromium Origin Trials (versions 148 to 153). To test it locally:
 
@@ -78,7 +113,7 @@ The feature is currently running via Chromium Origin Trials (versions 148 to 153
 
 4.  Relaunch the browser.
 
-### Summary
+## Summary
 
 The \<install\> tag replaces fragile JavaScript loops with native platform engineering. While the loss of UI control will bother product designers, the ability to safely handle cross-origin PWA deployment changes how web applications can be distributed.
 

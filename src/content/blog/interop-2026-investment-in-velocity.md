@@ -1,13 +1,11 @@
 ---
 title: 'Interop 2026: Why This Isn''t Just a "Browser Update," but an Investment in Our Velocity'
-description: 'Every February, I look forward to the Interop announcement. For me, as a Lead, it’s a roadmap for our "engineering peace of mind." With the Interop 20'
+description: 'For a project scaling over 3+ years, predictable standards beat ''clean code'' every time. I’m breaking down Interop 2026 and why it’s a game-changer for our product stability, time-to-market, and AI-assisted workflows.'
 date: 2026-02-24
 kind: article
-tags: ['web-standards']
+tags: ['web-standards', 'leadership']
+linkedin: https://www.linkedin.com/feed/update/urn:li:activity:7432111075073974273/
 featured: false
-# Draft: the LinkedIn export lost some code blocks and tag names, and images must be downloaded
-# (media.licdn.com links expire around 29 Oct 2026). Fix, then set draft: false.
-draft: true
 ---
 
 Every February, I look forward to the **Interop** announcement. For me, as a Lead, it’s a roadmap for our "engineering peace of mind." With the **Interop 2026** focus areas just revealed, it’s the perfect time to talk about how standards transform real-world code.
@@ -35,5 +33,3 @@ We are already reaping the rewards of previous Interop cycles. For example:
 The more standardized the web becomes, the more accurately our AI tools (Cursor, CodeRabbit) perform, the lighter our bundles get, and the easier it is to scale the product without drowning in cross-browser bugs. Ultimately, we use **Baseline** to clearly define when a technology is ready to become part of our core stack.
 
 What features from the Interop 2026 list are you already eyeing for your projects?
-
-**\#WebDevelopment** **\#Interop2026** **\#FrontendArchitecture** **\#EngineeringLeadership** **\#WebStandards**

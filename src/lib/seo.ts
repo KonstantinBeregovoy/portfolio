@@ -21,7 +21,7 @@ export function personNode(): JsonLd {
     homeLocation: { '@type': 'Place', name: 'Israel' },
     knowsLanguage: t.languages,
     knowsAbout: t.skills.flatMap((group) => group.items),
-    sameAs: [t.links.linkedin, t.links.github],
+    sameAs: [t.links.linkedin, t.links.github, t.links.amazon, t.links.npm],
     alumniOf: t.education.map((item) => ({ '@type': 'EducationalOrganization', name: item.school })),
     worksFor: t.experience
       .filter((item) => item.period.includes('now'))

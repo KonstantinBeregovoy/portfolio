@@ -25,6 +25,8 @@ export const en = {
   links: {
     linkedin: 'https://www.linkedin.com/in/konstantin-beregovoy/',
     github: 'https://github.com/KonstantinBeregovoy',
+    amazon: 'https://www.amazon.com/stores/author/B0HR7D32GP',
+    npm: 'https://www.npmjs.com/~konstantinberegovoy',
   },
 
   facts: [

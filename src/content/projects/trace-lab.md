@@ -1,7 +1,7 @@
 ---
 title: 'Trace Lab'
 summary: 'An interactive demo of how websites can recognize you without cookies: run five checks and see what your own browser gives away.'
-type: 'personal'
+type: 'opensource'
 year: 2026
 role: 'Author'
 status: 'live'
@@ -11,6 +11,7 @@ order: 72
 cover: '/img/trace-lab.png'
 links:
   - { label: 'Open the site', href: 'https://trace.bereg.dev' }
+  - { label: 'GitHub', href: 'https://github.com/KonstantinBeregovoy/fingerwatch' }
 ---
 
 ## Problem
@@ -27,7 +28,7 @@ Many people think that a site without cookies cannot recognize them. It can, and
 
 ## Result
 
-Live at trace.bereg.dev: one Cloudflare Worker serves both the page and the API. 248 unit tests. All five tabs were checked on the live site in Chrome and Firefox, also at phone width.
+Live at trace.bereg.dev: one Cloudflare Worker serves both the page and the API. 248 unit tests. The source is on GitHub under the MIT license. All five tabs were checked on the live site in Chrome and Firefox, also at phone width.
 
 ## Decisions
 
